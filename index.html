@@ -243,6 +243,23 @@
             background: #c9a961;
         }
 
+        .before-after-section h2 a.section-link {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .before-after-section h2 a.section-link::after {
+            content: ' →';
+            color: #c9a961;
+            font-size: 0.7em;
+            margin-left: 6px;
+        }
+
+        .before-after-section h2 a.section-link:hover {
+            color: #c9a961;
+        }
+
         .before-after-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -950,7 +967,7 @@
                 <div class="menu-items">
                     <a href="#about">О докторе</a>
                     <a href="#services">Специализация</a>
-                    <a href="#results">Результаты</a>
+                    <a href="works.html">Примеры работ</a>
                     <a href="#training">Стажировки</a>
                     <a href="#advantages">Преимущества</a>
                     <a href="blog.html">Блог</a>
@@ -977,7 +994,7 @@
     <!-- Before/After Gallery -->
     <section id="results" class="before-after-section">
         <div class="container">
-            <h2>Результаты операций</h2>
+            <h2><a href="works.html" class="section-link">Примеры работ</a></h2>
             <div class="before-after-grid">
                 <div class="before-after-card">
                     <div class="image-comparison">

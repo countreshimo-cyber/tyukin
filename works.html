@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Примеры работ — ринопластика до и после — Валентин Тюкин</title>
+    <meta name="description" content="Примеры работ пластического хирурга Валентина Тюкина: ринопластика, риносептопластика, вторичная ринопластика. Фото до и после.">
+    <meta name="robots" content="index, follow">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { overflow-x: hidden; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.7;
+            color: #2d2d2d;
+            background: #fafafa;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ── Top menu ── */
+        .top-menu {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: relative;
+            z-index: 10;
+        }
+        .top-menu .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-items { display: flex; gap: 22px; flex-wrap: wrap; }
+        .menu-items a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .menu-items a:hover,
+        .menu-items a.current { color: #c9a961; }
+        .menu-items a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: #c9a961;
+            transition: width 0.3s;
+        }
+        .menu-items a:hover::after,
+        .menu-items a.current::after { width: 100%; }
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 22px; height: 2px;
+            background: rgba(255,255,255,0.85);
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        /* ── Header ── */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 0 0 60px;
+        }
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin: 60px 0 12px;
+            text-align: center;
+        }
+        header .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.75);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+        .gold-line {
+            width: 50px; height: 2px;
+            background: #c9a961;
+            margin: 0 auto 30px;
+        }
+        .header-btns { text-align: center; }
+        .back-btn {
+            display: inline-block;
+            color: #c9a961;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 10px 24px;
+            border: 1px solid #c9a961;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: #c9a961; color: #1a1a1a; }
+
+        /* ── Gallery ── */
+        .works-section { padding: 70px 0 90px; }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        .filter-btn {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 9px 22px;
+            border-radius: 25px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #c9a961;
+            border-color: #c9a961;
+            color: white;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .work-card {
+            background: #2d2d2d;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+        }
+        .work-photo {
+            aspect-ratio: 4 / 5;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+        .work-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .work-info {
+            padding: 20px 22px 24px;
+            text-align: center;
+        }
+        .work-info h3 {
+            color: #c9a961;
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+        .work-info p {
+            color: #b0b0b0;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .works-empty {
+            text-align: center;
+            color: #999;
+            padding: 60px 0;
+        }
+
+        /* ── Lightbox ── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(10,10,10,0.94);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 100%;
+            max-height: calc(100vh - 150px);
+            object-fit: contain;
+            border-radius: 4px;
+        }
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 16px;
+            max-width: 600px;
+        }
+        .lightbox-caption h4 {
+            color: #c9a961;
+            font-weight: 400;
+            font-size: 1.1rem;
+        }
+        .lightbox-caption p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        .lb-btn {
+            position: absolute;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(201,169,97,0.5);
+            color: #c9a961;
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .lb-btn:hover { background: #c9a961; color: #1a1a1a; }
+        .lb-close { top: 18px; right: 18px; }
+        .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+        /* ── CTA ── */
+        .cta-section {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+        .cta-section p {
+            color: #666;
+            max-width: 520px;
+            margin: 0 auto 35px;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: #c9a961;
+            color: #1a1a1a;
+            text-decoration: none;
+            padding: 16px 40px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .cta-btn:hover { background: #d4b574; }
+
+        /* ── Footer ── */
+        footer {
+            background: #1a1a1a;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 40px 0;
+        }
+        footer p { margin: 5px 0; font-size: 0.9rem; }
+        .footer-back {
+            display: inline-block;
+            color: #c9a961;
+            text-decoration: none;
+            border: 1px solid #c9a961;
+            padding: 10px 24px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        .footer-back:hover { background: #c9a961; color: #1a1a1a; }
+
+        /* ── Responsive ── */
+        @media (max-width: 960px) {
+            .works-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .menu-items {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 260px; height: 100vh;
+                background: rgba(26,26,26,0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 70px 30px 30px;
+                gap: 0;
+                transition: right 0.3s;
+                z-index: 999;
+            }
+            .menu-items.active { right: 0; }
+            .menu-items a {
+                padding: 14px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+                font-size: 0.9rem;
+            }
+            .menu-items a::after { display: none; }
+
+            header h1 { font-size: 1.7rem; margin-top: 40px; }
+            .works-section { padding: 50px 0 70px; }
+            .filters { gap: 8px; margin-bottom: 35px; }
+            .filter-btn { font-size: 0.8rem; padding: 8px 16px; }
+        }
+
+        @media (max-width: 560px) {
+            .works-grid { grid-template-columns: 1fr; gap: 24px; }
+            .lb-prev { left: 8px; }
+            .lb-next { right: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="top-menu">
+        <div class="container">
+            <div class="menu-items" id="menuItems">
+                <a href="index.html#about">О докторе</a>
+                <a href="index.html#services">Специализация</a>
+                <a href="works.html" class="current">Примеры работ</a>
+                <a href="index.html#training">Стажировки</a>
+                <a href="index.html#advantages">Преимущества</a>
+                <a href="blog.html">Блог</a>
+                <a href="photo-instruction.html">Фото для консультации</a>
+                <a href="pamyatka-pacienta.pdf" download>Памятка пациента</a>
+                <a href="index.html#contact">Контакты</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="container">
+        <h1>Примеры работ</h1>
+        <p class="subtitle">Ринопластика: фотографии до и после</p>
+        <div class="gold-line"></div>
+        <div class="header-btns">
+            <a href="index.html" class="back-btn">← На главную</a>
+        </div>
+    </div>
+</header>
+
+<section class="works-section">
+    <div class="container">
+        <div class="filters" id="filters"></div>
+        <div class="works-grid" id="worksGrid"></div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Хотите обсудить свой случай?</h2>
+        <p>Запишитесь на консультацию — разберём вашу ситуацию и обсудим, что можно улучшить.</p>
+        <a href="https://taplink.cc/dr_tyukin" target="_blank" rel="noopener" class="cta-btn">Записаться на консультацию</a>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <a href="index.html" class="footer-back">← Вернуться на главную</a>
+        <p>&copy; 2026 Валентин Тюкин — Ринопластика. Все права защищены.</p>
+        <p>Ростов-на-Дону • Частный приём</p>
+    </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Назад">‹</button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Вперёд">›</button>
+    <img id="lbImg" src="" alt="">
+    <div class="lightbox-caption">
+        <h4 id="lbTitle"></h4>
+        <p id="lbText"></p>
+    </div>
+</div>
+
+<script>
+    // ── Mobile menu ──
+    const menuToggle = document.getElementById('menuToggle');
+    const menuItems = document.getElementById('menuItems');
+    menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        menuItems.classList.toggle('active');
+    });
+    document.querySelectorAll('.menu-items a').forEach(link => {
+        link.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            menuItems.classList.remove('active');
+        });
+    });
+    document.addEventListener('click', e => {
+        if (!menuItems.contains(e.target) && !menuToggle.contains(e.target)) {
+            menuToggle.classList.remove('active');
+            menuItems.classList.remove('active');
+        }
+    });
+
+    // ── Gallery (data comes from works.json) ──
+    let allWorks = [];
+    let categories = [];
+    let visible = [];
+    let current = 0;
+    let folder = 'images/works/';
+
+    const grid = document.getElementById('worksGrid');
+    const filtersEl = document.getElementById('filters');
+
+    function checkImage(work) {
+        return new Promise(resolve => {
+            const img = new Image();
+            img.onload = () => resolve(work);
+            img.onerror = () => resolve(null);
+            img.src = folder + work.file;
+        });
+    }
+
+    async function init() {
+        try {
+            const res = await fetch('works.json', { cache: 'no-cache' });
+            const data = await res.json();
+            folder = data.folder || folder;
+            categories = data.categories || [];
+            const loaded = await Promise.all((data.works || []).map(checkImage));
+            allWorks = loaded.filter(Boolean);   // works without an uploaded photo are skipped
+        } catch (err) {
+            console.error(err);
+            allWorks = [];
+        }
+        buildFilters();
+        render('all');
+    }
+
+    function buildFilters() {
+        filtersEl.innerHTML = '';
+        if (!allWorks.length) return;
+
+        const used = new Set(allWorks.map(w => w.category));
+        const items = [{ id: 'all', name: 'Все работы' }]
+            .concat(categories.filter(c => used.has(c.id)));
+
+        items.forEach((c, i) => {
+            const b = document.createElement('button');
+            b.className = 'filter-btn' + (i === 0 ? ' active' : '');
+            b.textContent = c.name;
+            b.addEventListener('click', () => {
+                filtersEl.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                render(c.id);
+            });
+            filtersEl.appendChild(b);
+        });
+    }
+
+    function render(categoryId) {
+        visible = categoryId === 'all' ? allWorks : allWorks.filter(w => w.category === categoryId);
+        grid.innerHTML = '';
+
+        if (!visible.length) {
+            const p = document.createElement('p');
+            p.className = 'works-empty';
+            p.style.gridColumn = '1 / -1';
+            p.textContent = 'Примеры работ скоро появятся.';
+            grid.appendChild(p);
+            return;
+        }
+
+        visible.forEach((w, i) => {
+            const card = document.createElement('div');
+            card.className = 'work-card';
+
+            const ph = document.createElement('div');
+            ph.className = 'work-photo';
+            const img = document.createElement('img');
+            img.src = folder + w.file;
+            img.alt = (w.title || 'Ринопластика') + ' — до и после';
+            img.loading = 'lazy';
+            ph.appendChild(img);
+            card.appendChild(ph);
+
+            if (w.title || w.caption) {
+                const info = document.createElement('div');
+                info.className = 'work-info';
+                if (w.title) {
+                    const h = document.createElement('h3');
+                    h.textContent = w.title;
+                    info.appendChild(h);
+                }
+                if (w.caption) {
+                    const p = document.createElement('p');
+                    p.textContent = w.caption;
+                    info.appendChild(p);
+                }
+                card.appendChild(info);
+            }
+
+            card.addEventListener('click', () => openLightbox(i));
+            grid.appendChild(card);
+        });
+    }
+
+    // ── Lightbox ──
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbText = document.getElementById('lbText');
+
+    function showLb() {
+        const w = visible[current];
+        lbImg.src = folder + w.file;
+        lbImg.alt = (w.title || 'Ринопластика') + ' — до и после';
+        lbTitle.textContent = w.title || '';
+        lbText.textContent = w.caption || '';
+    }
+    function openLightbox(i) {
+        current = i;
+        showLb();
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function step(d) {
+        current = (current + d + visible.length) % visible.length;
+        showLb();
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+    document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); step(1); });
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+    });
+
+    // swipe on touch screens
+    let touchX = null;
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+        touchX = null;
+    });
+
+    init();
+</script>
+</body>
+</html>
